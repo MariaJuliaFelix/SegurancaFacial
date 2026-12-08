@@ -9,7 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const header = document.querySelector('header');
     const videoContainer = document.querySelector('.video-container');
+    const logo = document.getElementById('logo');
     let lastScrollY = window.scrollY; 
+
+    // Logo branca sobre o fundo escuro (início da página ou tema escuro)
+    // e logo escura sobre o header claro.
+    const atualizarLogo = () => {
+        if (!logo) return;
+        const fundoEscuro = document.body.classList.contains('dark-mode') ||
+            (videoContainer && !header.classList.contains('scrolled'));
+        const novaLogo = fundoEscuro ? 'assets/logo/logo-claro.svg' : 'assets/logo/logo-escura.svg';
+        if (logo.getAttribute('src') !== novaLogo) logo.setAttribute('src', novaLogo);
+    };
 
     const handleHeaderScroll = () => {
         const currentScrollY = window.scrollY;
@@ -26,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             header.classList.remove('header-hidden');
         }
         lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
+        atualizarLogo();
     };
 
     if (videoContainer) {
@@ -51,15 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
     trilho.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
         localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
-
-        const logo = document.getElementById("logo");
-
-    if (document.body.classList.contains("dark-mode")) {
-        logo.src = "assets/logo/logo-claro.svg";
-    } else {
-        logo.src = "assets/logo/logo-escura.svg";
-    }
+        atualizarLogo();
     });
+    atualizarLogo();
 
 
     const navMenu = document.getElementById('nav-menu');
@@ -262,3 +268,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+// Barra de progresso da rolagem
+(() => {
+    const barra = document.getElementById('progresso-scroll');
+    if (!barra) return;
+    const atualizar = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        barra.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+})();
+
+// Luz que segue o mouse e leve inclinação 3D nos cards de benefícios
+(() => {
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (semMovimento || !temMouse) return;
+
+    document.querySelectorAll('.service-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const rx = ((y / r.height) - 0.5) * -8;
+            const ry = ((x / r.width) - 0.5) * 8;
+            card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+})();
