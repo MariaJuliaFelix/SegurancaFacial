@@ -9,7 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const header = document.querySelector('header');
     const videoContainer = document.querySelector('.video-container');
+    const logo = document.getElementById('logo');
     let lastScrollY = window.scrollY; 
+
+    // Logo branca sobre o fundo escuro (início da página ou tema escuro)
+    // e logo escura sobre o header claro.
+    const atualizarLogo = () => {
+        if (!logo) return;
+        const fundoEscuro = document.body.classList.contains('dark-mode') ||
+            (videoContainer && !header.classList.contains('scrolled'));
+        const novaLogo = fundoEscuro ? 'assets/logo/logo-claro.svg' : 'assets/logo/logo-escura.svg';
+        if (logo.getAttribute('src') !== novaLogo) logo.setAttribute('src', novaLogo);
+    };
 
     const handleHeaderScroll = () => {
         const currentScrollY = window.scrollY;
@@ -26,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             header.classList.remove('header-hidden');
         }
         lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
+        atualizarLogo();
     };
 
     if (videoContainer) {
@@ -51,15 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
     trilho.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
         localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
-
-        const logo = document.getElementById("logo");
-
-    if (document.body.classList.contains("dark-mode")) {
-        logo.src = "assets/logo/logo-claro.svg";
-    } else {
-        logo.src = "assets/logo/logo-escura.svg";
-    }
+        atualizarLogo();
     });
+    atualizarLogo();
 
 
     const navMenu = document.getElementById('nav-menu');

@@ -19,7 +19,7 @@
     <div class="video-container">
          <header>
             <div class="divheader" id="meuHeader">
-              <img class="logo" id="logo" src="assets/logo/logo-escura.svg">
+              <a href="#inicio" class="logo-link"><img class="logo" id="logo" src="assets/logo/logo-claro.svg" alt="Segurança Facial"></a>
 
 
                 
@@ -48,10 +48,17 @@
                 </div>
             </div>
         </header>
-        <video class="video1" autoplay loop muted>
-            <source src="videos/videomoca.mp4" type="video/mp4">
-            </video>
-        <div class="overlay"></div> 
+        <div class="hero-fundo" aria-hidden="true">
+            <div class="hero-grade"></div>
+            <img class="hero-rede" src="assets/logo/logo-claro.svg" alt="">
+            <div class="scan-moldura">
+                <span class="canto canto-1"></span>
+                <span class="canto canto-2"></span>
+                <span class="canto canto-3"></span>
+                <span class="canto canto-4"></span>
+                <span class="scan-linha"></span>
+            </div>
+        </div> 
 
         <div class="inicio" id="inicio">
             <section class="section1">
@@ -134,7 +141,8 @@
    <section class="social-proof" id="depoimentos">
     <h2 data-aos="fade-up">A tranquilidade de quem já usa</h2>
     
-    <div class="swiper-container testimonials-slider" data-aos="fade-up" data-aos-delay="100">
+    <div class="depoimentos-wrap" data-aos="fade-up" data-aos-delay="100">
+    <div class="swiper testimonials-slider">
         <div class="swiper-wrapper">
             <div class="swiper-slide testimonial-card">
                 <p class="quote">"Desde que implementamos o Segurança Facial, o processo de saída ficou 90% mais rápido e os pais se sentem muito mais seguros. É uma solução inovadora!"</p>
@@ -198,9 +206,10 @@
             </div>
         </div>
         <div class="swiper-pagination"></div>
+    </div>
 
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
     </div>
 
     <div class="logo-bar" data-aos="fade-up" data-aos-delay="400">

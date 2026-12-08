@@ -103,8 +103,13 @@ header.sub-page-header {
 }
 
 .logo {
-    width: 140px;
-    height: 50px;
+    width: 56px;
+    height: 56px;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+header.scrolled .logo {
+    width: 46px;
+    height: 46px;
 }
 
 
@@ -230,11 +235,86 @@ body.dark-mode .indicador {
     transform: translateX(25px);
 }
 
-.video1 {
-    position: absolute; top: 50%; left: 50%;
+/* Fundo animado do início (substitui o vídeo de banco de imagens) */
+.hero-fundo {
+    position: absolute; inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 30%, rgba(29, 121, 194, 0.45), transparent 55%),
+        radial-gradient(ellipse at 15% 85%, rgba(10, 86, 148, 0.5), transparent 50%),
+        linear-gradient(160deg, #06101f 0%, #0a192f 45%, #0a3a66 100%);
+}
+.hero-grade {
+    position: absolute; inset: -50%;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(900px) rotateX(55deg) translateY(10%);
+    transform-origin: center bottom;
+    animation: gradeMove 14s linear infinite;
+    mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+}
+@keyframes gradeMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 560px; }
+}
+.hero-rede {
+    position: absolute;
+    width: min(62vw, 720px);
+    right: -12%; top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.16;
+    animation: redeGira 90s linear infinite;
+}
+@keyframes redeGira {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+.scan-moldura {
+    position: absolute;
+    left: 50%; top: 52%;
+    width: min(860px, 88vw);
+    height: min(520px, 62vh);
     transform: translate(-50%, -50%);
-    min-width: 100%; min-height: 100%;
-    width: auto; height: auto; z-index: -2;
+    border-radius: 18px;
+    overflow: hidden;
+}
+.canto {
+    position: absolute;
+    width: 46px; height: 46px;
+    border: 3px solid rgba(255, 255, 255, 0.75);
+    filter: drop-shadow(0 0 8px rgba(29, 121, 194, 0.9));
+    animation: cantoPulsa 3s ease-in-out infinite;
+}
+.canto-1 { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
+.canto-2 { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 18px; }
+.canto-3 { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 18px; }
+.canto-4 { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 18px; }
+@keyframes cantoPulsa {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+.scan-linha {
+    position: absolute;
+    left: 4%; right: 4%;
+    height: 90px;
+    top: -90px;
+    background: linear-gradient(to bottom, transparent, rgba(29, 121, 194, 0.12) 85%, rgba(120, 200, 255, 0.6) 100%);
+    border-bottom: 2px solid rgba(160, 220, 255, 0.7);
+    animation: scanDesce 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes scanDesce {
+    0% { top: -90px; opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-grade, .hero-rede, .canto, .scan-linha { animation: none; }
+    .scan-linha { display: none; }
 }
 .overlay {
     position: absolute; top: 0; left: 0;
@@ -242,6 +322,7 @@ body.dark-mode .indicador {
     background: linear-gradient(45deg, rgba(10, 25, 47, 0.357), rgba(10, 86, 148, 0.7));
     z-index: -1;
 }
+.logo-link { display: flex; align-items: center; }
 .inicio {
     display: flex; justify-content: center; align-items: center;
     height: 100vh; text-align: center;
@@ -351,10 +432,13 @@ body.dark-mode .icon-box img{
     padding-bottom: 6rem;
 }
 
-.testimonials-slider {
+.depoimentos-wrap {
+    position: relative;
     max-width: 1400px;
     margin: 0 auto 4rem auto;
     padding: 0 4rem;
+}
+.testimonials-slider {
     padding-bottom: 3rem;
     overflow: hidden;
 }
@@ -1286,11 +1370,34 @@ header.scrolled .mobile-nav-toggle .icon-bar {
         display: none;
     }
     
-    .testimonials-slider {
-         padding: 0 1rem;
+    .depoimentos-wrap {
+         padding: 0;
     }
 
     .lgpd-content .a2 {
     display: none;
 }
+}
+
+/* ---------- Ajustes de layout ---------- */
+
+/* 6 benefícios: 3 por linha no desktop, sem sobrar card sozinho */
+@media (min-width: 1000px) {
+    .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 1200px;
+    }
+}
+
+@media (max-width: 991px) {
+    .card-plano, .service-card { width: 100%; }
+    .services-grid { justify-items: center; }
+}
+
+@media (max-width: 768px) {
+    .services-grid { gap: 1.5rem; padding: 3rem 5%; }
+    .service-card { padding: 2rem 1.5rem; }
+    .scan-moldura { width: 92vw; height: 70vh; }
+    .hero-rede { width: 120vw; right: -60%; opacity: 0.12; }
+    .canto { width: 34px; height: 34px; }
 }
